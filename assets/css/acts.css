@@ -1,0 +1,172 @@
+/* 由 tools/build2.mjs 合成，請改 src2/acts/各資料夾的 style.css */
+/* 看影片 */
+.reel { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 13px; border: 1px solid var(--l2); background: rgba(8, 9, 11, .72); color: var(--paper); font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; text-decoration: none; transition: background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease); }
+.reel svg { width: 11px; height: 13px; fill: currentColor; } .reel small { font-size: 13px; font-weight: 400; color: #a9b0ba; transition: color .15s var(--ease); }
+@media (hover: hover) { .reel:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); } .reel:hover small { color: #4a5058; } }
+.live .prologue { align-items: center; gap: 26px; }
+.live .prologue.panel { display: flex; } .live .prologue .cue { margin: 0; }
+
+.cinema { --veil: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: rgb(0 0 0 / var(--veil)); color: var(--paper); }
+.cinema::backdrop { background: none; }
+.cinema video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cinema .fly { position: absolute; left: 0; top: 0; fill: #fff; transform-origin: 0 0; opacity: 0; pointer-events: none; }
+.flying .wordmark .mark { opacity: 0; }
+.cinema button { display: flex; align-items: center; justify-content: center; min-width: 48px; height: 48px; padding: 0; border: 0; background: none; color: inherit; font: 400 14px/1 var(--han); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cinema button svg { width: 24px; height: 24px; }
+.cinema .shut { position: absolute; right: calc(var(--pad) - 12px); top: calc(8px + env(safe-area-inset-top)); } .cinema .shut svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.cinema .play svg { fill: currentColor; } .cinema .mute { padding: 0 4px; }
+.cinema .deck { position: absolute; left: calc(var(--pad) - 12px); right: calc(var(--pad) - 4px); bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; }
+.cinema input { flex: 1; height: 44px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.cinema input::-webkit-slider-runnable-track { height: 1px; background: var(--l2); } .cinema input::-moz-range-track { height: 1px; background: var(--l2); }
+.cinema input::-webkit-slider-thumb { appearance: none; width: 3px; height: 17px; margin-top: -8px; background: #fff; } .cinema input::-moz-range-thumb { width: 3px; height: 17px; border: 0; border-radius: 0; background: #fff; }
+.cinema :is(.deck, .shut) { transition: opacity .3s var(--ease); } .cinema.quiet :is(.deck, .shut) { opacity: 0; } .cinema.quiet { cursor: none; }
+.cinema.lost::after { content: "影片載入失敗，請重新整理頁面"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 15px; }
+@media (min-aspect-ratio: 21/10), (min-aspect-ratio: 2/1) and (max-height: 560px) { .live .prologue .reel { height: 36px; } }
+@media (max-width: 480px) { .live .prologue { gap: 18px; } .live .prologue .cue { gap: 11px; } }
+.again .tri { width: 11px; height: 13px; fill: currentColor; stroke: none; }
+
+/* 一擊合體（第 1 幕）：左下的擊球鈕、右下的示意音、標題第二行換字 */
+.strike { display: none; }
+.live .strike { --size: 88px; display: block; position: absolute; inset: 0 0 var(--gap); z-index: 4; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .2s var(--ease), visibility 0s .2s; }
+.live .strike.on { opacity: 1; visibility: visible; transition: opacity .5s var(--ease) .2s, visibility 0s; }
+.strike button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.strike-act { position: absolute; left: calc(var(--pad) - 6px); bottom: var(--foot); display: flex; align-items: center; gap: 18px; }
+/* 外圈 16 格。合體之後一格一格熄掉，熄完就自己拆開 */
+.strike .strike-hit { position: relative; flex: none; width: var(--size); height: var(--size); border-radius: 50%; }
+.strike-hit svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.strike-hit circle { fill: rgba(255, 255, 255, .07); transition: fill .25s var(--ease), r .35s var(--out); }
+.strike-hit line { stroke: #fff; stroke-width: 1.7; opacity: .36; transition: opacity .25s var(--ease), transform .4s var(--out); }
+.strike-hit line.on { opacity: 1; }
+.strike-hit span { position: relative; font-size: calc(var(--small) + 1px); font-weight: 700; line-height: 1; letter-spacing: .02em; }
+@media (hover: hover) { .strike-hit:hover circle { fill: rgba(255, 255, 255, .15); } .strike-hit:hover line { opacity: .85; transform: scale(1.06); } }
+.strike-hit:active circle { r: 29px; fill: rgba(255, 255, 255, .22); }
+.strike-cue { font-size: var(--small); line-height: 1.6; color: var(--text); white-space: nowrap; opacity: 0; transform: translateX(-6px); transition: opacity .2s var(--ease), transform .5s var(--out); }
+.strike-cue.on { opacity: 1; transform: none; transition: opacity .4s var(--ease) .3s, transform .5s var(--out) .3s; }
+.strike-foot { position: absolute; right: var(--pad); bottom: var(--foot); display: flex; align-items: center; gap: 22px; font-size: var(--tiny); line-height: 1; white-space: nowrap; color: var(--mist); }
+.strike .strike-snd { display: flex; align-items: center; gap: 8px; height: 44px; margin: -14px -8px; padding: 0 8px; color: var(--text); white-space: nowrap; }
+.strike-snd svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .55; }
+.strike-snd b { font-weight: 700; color: var(--paper); }
+.strike-snd[aria-pressed="true"] svg { opacity: 1; }
+@media (hover: hover) { .strike .strike-snd:hover { color: var(--paper); } }
+.strike-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 標題第二行：兩句疊在同一格 */
+.strike-line { display: inline-grid; font-weight: inherit; }
+.strike-line i { grid-area: 1 / 1; font-style: normal; white-space: nowrap; transition: opacity .35s var(--ease) .12s; }
+.strike-line i + i { opacity: 0; transform: translateY(.2em); transition: opacity .16s var(--ease), transform 0s .16s; }
+.strike-line.gone i:first-child { opacity: 0; transition: opacity .1s linear; }
+.strike-line.one i + i { opacity: 1; transform: none; transition: opacity .1s linear, transform .55s var(--out); }
+/* 名稱收掉時，「點選名稱」那一句跟著收 */
+.strike-tip { transition: opacity .3s var(--ease); }
+.struck .strike-tip { opacity: 0; transition: opacity .12s linear; }
+.struck .tags.on .tag { visibility: hidden; pointer-events: none; transition-delay: .15s; }
+
+.stage[data-strike="aim"] { cursor: pointer; } .stage[data-strike="turn"] { cursor: grab; } .stage[data-strike="turn"]:active { cursor: grabbing; }
+.strike-still { display: none; }
+.live .strike-still { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+
+@media (min-width: 1700px) and (min-height: 860px) and (min-aspect-ratio: 11/10) { .live .strike { --size: 104px; } }
+@media (max-height: 760px) and (min-aspect-ratio: 11/10) { .live .strike { --size: 76px; } }
+@media (max-aspect-ratio: 11/10) { .live .strike { --size: 76px; } .strike-act { gap: 12px; } .strike-foot { gap: 14px; } }
+@media (min-width: 700px) and (max-aspect-ratio: 11/10) { .live .strike { --size: 92px; } .strike-act { gap: 18px; } .strike-foot { gap: 22px; } }
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) { .live .strike { --size: 60px; } .strike-act { gap: 14px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .live .strike, .live .strike.on, .strike-cue, .strike-cue.on, .strike-line i, .strike-line i + i, .strike-line.gone i:first-child, .strike-line.one i + i, .strike-tip, .struck .strike-tip { transition: opacity .3s linear; }
+  .strike-cue, .strike-line i + i { transform: none; } .strike-hit * { transition: none; }
+  .live .tags, .live .leads { transition: opacity .3s linear .15s; } .live.struck :is(.tags, .leads) { opacity: 0; transition: opacity .15s linear; } .struck .tags.on .tag { transition-delay: .15s !important; }
+}
+
+/* 01 羽片：用手刷開羽枝。只有這一幕用到的四樣東西，字級、間距、線都用網站的變數 */
+.preen-vane, .preen-how, .preen-ring { display: none; }
+.live :is(.preen-vane, .preen-how, .preen-ring) { display: block; position: absolute; pointer-events: none; }
+.live .stage:not(.preen-by) :is(.preen-vane, .preen-how, .preen-ring, .preen-halo) { display: none; }      /* 離得遠就整個拿掉，別的幕排版與描字才會和沒有這一幕時一模一樣 */
+
+/* 滑鼠在羽毛上：圈就是手指，游標收起來 */
+.stage.preen-over { cursor: none; }
+.stage.preen-hold { user-select: none; -webkit-user-select: none; }
+
+/* 鍵盤操作的位置。離開這一幕就藏起來，Tab 鍵不會停到這裡 */
+.live .preen-vane { z-index: 2; left: 0; top: 0; transform-origin: 0 0; outline: 0; visibility: hidden; }
+.live .preen-vane.on { visibility: visible; }
+/* 焦點框：引線圖層裡沿著羽毛輪廓的一圈白線 */
+.leads .preen-halo { stroke-width: 3; stroke-linejoin: round; opacity: 0; transition: opacity .2s var(--ease); }
+.leads .preen-halo.on { opacity: 1; }
+
+/* 手指的位置：示範時自己走一次，之後交給滑鼠 */
+.live .preen-ring { z-index: 5; left: -20px; top: -20px; width: 40px; height: 40px; border: 1.5px solid #fff; border-radius: 50%; opacity: 0; box-shadow: 0 0 0 1.5px rgba(8, 9, 11, .5), inset 0 0 0 1px rgba(8, 9, 11, .3); transition: opacity .22s var(--ease); }
+.preen-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 255, 255, .22); opacity: 0; transition: opacity .18s var(--ease); }
+.live .preen-ring.on { opacity: 1; }
+.preen-ring.down::before { opacity: 1; }
+
+/* 提示：橫式在右下角；直式在進度線底下，「動態示意」貼著名牌那條線的右端 */
+.live .preen-how { z-index: 3; right: var(--pad); bottom: calc(var(--foot) + var(--gap, 0px)); display: grid; justify-items: end; gap: 6px; margin: 0; font-size: 15px; line-height: 1.6; text-align: right; color: var(--paper); }
+.preen-how small { font-size: var(--tiny); color: var(--mist); opacity: 0; transition: opacity .3s var(--ease); }
+.preen-how.on small { opacity: 1; transition: opacity .6s var(--ease) .3s; }
+.preen-how span { max-width: 11em; word-break: keep-all; opacity: 0; transform: translateY(6px); transition: opacity .3s var(--ease), transform .5s var(--out); }
+.preen-how span.on { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .7s var(--out); }
+@media (max-aspect-ratio: 3/2) { .preen-how span { max-width: 6.2em; } }      /* 畫面比較方的時候羽毛會伸到右下角附近，提示改成三行讓開 */
+@media (max-aspect-ratio: 7/5) { .live .preen-how { inset: calc(var(--bar) + 24px) auto auto var(--pad); justify-items: start; text-align: left; } .preen-how span { max-width: none; } }      /* 再方一點，右下角整個是羽毛：改放左上 */
+
+@media (max-aspect-ratio: 11/10) {
+  /* 文字底下的漸層跟文字一起淡入：白羽毛已經鋪到底，一格就變黑看起來像閃了一下 */
+  .live .panel.card::before { opacity: 0; transition: opacity .15s linear; } .live .panel.card.on::before { opacity: 1; transition: opacity .38s var(--ease); }
+  .live .preen-how { inset: 0; display: block; text-align: left; }
+  .preen-how span { position: absolute; left: var(--pad); top: calc(var(--bar) + 24px); max-width: none; }
+  .preen-how small { position: absolute; right: var(--pad); top: calc(var(--head, 60%) - 28px); }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) {
+  .live .preen-how { inset: 0; display: block; font-size: 14px; text-align: left; }
+  .preen-how span { position: absolute; left: var(--pad); top: calc(var(--bar) + 26px); max-width: none; }
+  .preen-how small { position: absolute; right: var(--pad); bottom: var(--foot); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live .panel.card::before, .live .panel.card.on::before { opacity: 1; transition: none; }
+  .preen-how span { transform: none; transition-property: opacity; }
+  .live .preen-ring { display: none; }
+  .stage.preen-over { cursor: pointer; }
+}
+
+/* 十六羽轉盤：第 11–15 幕。名牌底下那一行加上「看羽毛」；dialed = 轉盤在畫面上 */
+.dial-row { display: contents; }
+.dial-see { display: none; }
+.dialed .dial-row { display: flex; align-items: center; justify-content: center; height: 20px; }
+.dialed .dial-see { display: flex; align-items: center; gap: 7px; position: relative; height: 20px; padding: 0; border: 0; background: none; color: var(--paper); font: 700 15px/20px var(--han); white-space: nowrap; pointer-events: auto; cursor: pointer; }
+.dialed .pick p:not(:empty) { margin-right: 14px; padding-right: 14px; border-right: 1px solid var(--l3); }
+.dial-see::before { content: ""; position: absolute; inset: -12px -12px; }      /* 手指點得到的範圍 44 px 高 */
+.dial-see svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .6s var(--out); }
+.dial-see span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--l2); transition: text-decoration-color .15s var(--ease); }
+.dial-see:hover span { text-decoration-color: currentColor; }
+.dial-see:hover svg, .dial-lit .dial-see svg { transform: rotate(45deg); }
+.dial-see:focus-visible { outline: 0; } .dial-see:focus-visible::before { outline: 2px solid var(--paper); outline-offset: -3px; }
+
+.dial-rush .pick { opacity: 0 !important; }      /* 一次跳好幾款：途中經過的名牌不要閃。轉盤還沒張開一半：名牌等位置定了再出現 */
+.dialed .pick { transition: opacity .16s linear; }
+.live:not(.shop) .pick { visibility: hidden; }      /* 減少動態時從產品直接跳回前面的幕，名牌會留在畫面上（接轉盤之前就有的問題） */
+.live.detail.dialed .item .card.on { opacity: 0; visibility: hidden; }      /* 看細節：大字先從左邊退回牆上，資料再出現 */
+.dial-can { cursor: pointer; }
+.live.shop.dialed .stage.dial-can { cursor: pointer; }
+.live.shop .stage::before, .live.shop .goods-title::before { transition: opacity .35s var(--ease); }
+.live.shop.dialed .stage::before { opacity: 0; }      /* 展示空間的橫桿不在畫面上，羽毛圈的上緣不用壓暗 */
+.live.dialed .goods-title::before { opacity: 0; }
+
+@media (min-width: 1700px) and (min-height: 860px) and (min-aspect-ratio: 11/10) { .dialed .dial-see { font-size: 16px; } }
+@media (max-aspect-ratio: 11/10) { .dialed .dial-see { font-size: 14px; } }
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) { .live.shop.dialed .stage::before { opacity: 1; height: 58px; background: linear-gradient(#050608 34%, rgba(5, 6, 8, .82) 58%, rgba(5, 6, 8, 0)); }      /* 橫放的手機：羽毛圈頂到選單後面，上緣沉進黑裡，字才看得清楚 */
+  .dialed .dial-row { justify-content: flex-start; } .dialed .dial-see { font-size: 14px; } .live.dialed .goods-title { bottom: calc(var(--dock) + 90px); } }      /* 橫放的手機：名牌在左下角，多了一行，標題往上讓 */
+@media (prefers-reduced-motion: reduce) { .dial-see svg { transition: none; } .dial-stay .gl.swap { opacity: 1; } }      /* 五款之間：畫面自己淡接，不用整張暗下去再亮起來 */
+
+/* 結尾：壓線，落在你的球場 */
+.land { display: none; }
+.live .land { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; background: #000; opacity: 0; }
+.last h2 { font-size: var(--t1); line-height: 1.14; margin-left: -.035em; white-space: nowrap; } .last h2 span { font-weight: 300; }
+.last .tbc { max-width: 25em; } html:not(.live) .last .tbc { margin-top: 24px; }
+.live .last { width: var(--col); bottom: calc(var(--foot) + var(--gap)); }
+.live .last .tbc { margin-top: 30px; } .live .last .ends { margin-top: 26px; }
+.live .last::before { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--pad)); top: -46vh; bottom: calc(-1 * var(--foot) - var(--gap)); width: 62vw; background: linear-gradient(90deg, rgba(0, 0, 0, .86) 18%, rgba(0, 0, 0, 0)); -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); pointer-events: none; }
+@media (max-aspect-ratio: 11/10) {
+  .live .last { width: auto; right: var(--pad); bottom: calc(var(--foot) + var(--gap)); }
+  .live .last::before { right: calc(-1 * var(--pad)); width: auto; top: -150px; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .9) 150px, #000 230px); -webkit-mask-image: none; mask-image: none; }
+  .last h2 { font-size: calc(var(--t1) * .9); } .live .last .tbc { margin-top: 18px; } .live .last .ends { margin-top: 18px; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) { .live .last .tbc { margin-top: 14px; } .live .last .ends { margin-top: 12px; } }
