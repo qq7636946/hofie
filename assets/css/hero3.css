@@ -1,0 +1,73 @@
+/* 第二款的開場主視覺（src3/hero/）。人像與球拍用「整張主視覺 2479 × 1644」的座標換算：--w 主視覺目前的寬度、--ox / --oy 左上角；
+   大標與小字站在版面的格子上（--pad --bar --cw --rh，由 src3/main.js 算好） */
+.hero { display: none; }
+.live .bn { display: block; position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: lighten; pointer-events: none; will-change: opacity; }      /* 和黑底的羽毛畫布取較亮者，羽毛就會浮在圖上；圖變黑的地方會透出後面的 3D */
+.live .bn.hero {
+  --w: max(100cqw, 150.79cqh); --ox: calc((100cqw - var(--w)) * .5); --oy: calc((100cqh - var(--w) / 1.5079) * .4);
+  container-type: size; overflow: hidden; background: #000; color: #fff;
+}
+.hero-gl, .hero-flat { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-flat { object-fit: cover; object-position: 50% 40%; opacity: calc(1 - var(--exit, 0)); }
+@media (max-aspect-ratio: 11/10) { .hero-flat { object-position: 77% 50%; } }
+.hero-gl { opacity: 0; }
+.hero.ready .hero-gl { opacity: 1; }
+.hero.flat > :not(.hero-flat) { display: none; }
+.hero-box { position: absolute; left: var(--ox); top: var(--oy); width: var(--w); height: 1px; visibility: hidden; }
+.hero p { margin: 0; }
+.hero-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 大標由 WebGL 描繪，這裡負責排版；字的底線站在格線上。--x 第幾欄、--y 第幾列 */
+.hero-line { position: absolute; left: calc(var(--pad) + var(--x) * var(--cw) - .024em); top: calc(var(--bar) + (var(--y) + 1) * var(--rh) - var(--c)); --c: var(--cap); font: 400 calc(var(--c) / .72)/.72 var(--tall); white-space: pre; color: transparent; }
+.hero-line[data-line="faster"] { --x: 0; --y: 0; }
+.hero-line[data-line="than"] { --x: 2; --y: 1; }
+.hero-line.glow { --y: 3; --c: calc(var(--rh) * 1.72); left: auto; right: calc(var(--pad) - .024em); font-weight: 800; }
+
+/* 小字 */
+.hero-zh { position: absolute; right: var(--pad); top: calc(var(--bar) + 4 * var(--rh) + var(--in)); font: 700 var(--zh)/1.4 var(--han); letter-spacing: .3em; margin-right: -.3em !important; }
+.hero .hero-tag, .hero .hero-side { position: absolute; left: calc(var(--pad) + var(--x) * var(--cw)); top: calc(var(--bar) + var(--y) * var(--rh)); }
+.hero-tag { --x: 0; --y: 3; }
+.hero-about { position: absolute; left: calc(var(--pad) + 1 * var(--cw)); top: calc(var(--bar) + 3 * var(--rh) + 9px); font: 400 var(--tiny)/1.55 var(--latin); color: var(--text); }
+.hero-about span { display: block; overflow: hidden; white-space: nowrap; }
+.hero-about i { display: block; }
+.hero-side { --x: 10; --y: 1; }
+
+/* 進場與離場：等臉的燈亮起後，小字才依序出現 */
+:is(.hero-tag, .hero-about, .hero-side, .hero-zh) { visibility: hidden; }
+.hero.ready :is(.hero-tag, .hero-about, .hero-side, .hero-zh) { visibility: inherit; opacity: calc(1 - var(--exit, 0) * 1.4); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero.ready :is(.hero-tag, .hero-side) { animation: hero-type .6s steps(8, end) 1s backwards; }
+  .hero.ready .hero-about i { animation: hero-rise .7s cubic-bezier(.16, 1, .3, 1) calc(1.15s + var(--i) * 70ms) backwards; }
+  .hero.ready .hero-zh { animation: hero-type .6s cubic-bezier(.4, 0, .2, 1) 1.2s backwards; }
+}
+@keyframes hero-type { from { clip-path: inset(-8px 100% -8px -8px); } to { clip-path: inset(-8px -8px -8px -8px); } }
+@keyframes hero-rise { from { transform: translateY(110%); } }
+
+/* 橫放的手機：高度不夠放短文 */
+@media (min-height: 561px) and (max-height: 640px) and (min-aspect-ratio: 11/10) { .hero-about { line-height: 1.3; } }      /* 矮視窗：五行字要收在影片格上面 */
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) { .hero .hero-tag, .hero-about { display: none; } .hero-line.glow { --y: 2; --c: var(--cap); } .hero-zh { top: calc(var(--bar) + 2 * var(--rh) + 5px); } }
+
+/* 直式：臉往左移讓眼睛落在上半部中央，大標三行放在下半部 */
+@media (max-aspect-ratio: 11/10) {
+  .live .bn.hero { --ox: max(calc(var(--w) * -.485), calc(100cqw - var(--w))); --oy: 0px; }
+  .hero-line[data-line="faster"] { --y: 2; } .hero-line[data-line="than"] { --x: 1; --y: 3; } .hero-line.glow { --y: 4; --c: var(--cap); }
+  .hero .hero-tag, .hero-about { display: none; }
+  .hero-side { --x: 4; --y: 0; } .hero-zh { top: calc(var(--bar) + 5 * var(--rh) + var(--in)); }
+}
+@media (min-width: 700px) and (max-aspect-ratio: 11/10) { .hero-line[data-line="faster"] { --y: 3; } .hero-line[data-line="than"] { --x: 1; --y: 4; } .hero-line.glow { --y: 5; } .hero-side { --x: 6; } .hero-zh { top: calc(var(--bar) + 6 * var(--rh) + var(--in)); } }
+
+/* 三個色塊是牆上的板子（底色 hero/shader.js 也畫了一份，字退了才沉下去），淡入淡出時不能移動，不然會看到兩層邊。
+   也不會落在半個像素上：那時瀏覽器要臨時準備另一套畫漸層的程式，往下捲到一半會停住 0.2 秒 */
+.live .prologue, .live .prologue > .cell { transform: none !important; }
+
+/* 兩位球員與羽球：站在標題、色塊、球拍的前面。前面那位：--nx 中心在第幾欄、--nf 後腳在第幾列、--s 身高。後面那位與羽球的位置都從這位算出來，比例照 index.psd */
+.live .squad { --nx: 5.91; --nf: 4.653; --s: min(calc(3.906 * var(--rh)), calc(6 * var(--cw))); --x: calc(var(--pad) + var(--nx) * var(--cw)); --y: calc(var(--bar) + var(--nf) * var(--rh)); --fs: calc(.432 * var(--s)); --fx: max(calc(var(--x) - .2405 * var(--s)), calc(var(--pad) + 3 * var(--cw) + .264 * var(--s) + 8px)); --fy: calc(var(--y) - .0537 * var(--s));
+  display: block; position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; }
+.squad img { position: absolute; width: auto; max-width: none; opacity: 0; will-change: transform, opacity; }      /* 圖的中心對準 left、top，位移由 src3/hero/main.js 寫入 */
+.squad .near { left: var(--x); top: calc(var(--y) - .5348 * var(--s)); height: calc(1.0696 * var(--s)); }      /* 圖的上緣多了球拍（830 高，其中人是 776），--s 還是人的高度 */
+ .squad .far { left: var(--fx); top: calc(var(--fy) - .5 * var(--fs)); height: var(--fs); } .squad .birdie { left: calc(var(--x) - .354 * var(--s)); top: calc(var(--y) - 1.058 * var(--s)); height: calc(.038 * var(--s)); }
+.hero.flat ~ .squad { display: none; }
+/* 比較方的橫式畫面：短文旁邊沒有空位，後面那位移到短文下面 */
+@media (max-aspect-ratio: 3/2) { .live .squad { --nx: 6.25; --s: min(calc(3.5 * var(--rh)), calc(5.6 * var(--cw))); --fs: var(--rh); --fx: calc(var(--pad) + 4.7 * var(--cw)); --fy: calc(var(--bar) + 4.94 * var(--rh)); } }      /* 左邊兩格是影片格 */
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) { .live .squad { --nx: 6.3; --nf: 2.7; --s: calc(2 * var(--rh)); } .squad .far { display: none; } }
+@media (max-aspect-ratio: 11/10) { .live .squad { --nx: 1.75; --nf: calc(var(--rows) - .02); --s: calc(2 * var(--rh)); --fs: calc(.62 * var(--rh)); --fx: calc(var(--pad) + 4.3 * var(--cw)); --fy: calc(var(--bar) + (var(--rows) - .05) * var(--rh)); } }
+@media (max-width: 699px) and (max-aspect-ratio: 11/10) { .squad .far { display: none; } }      /* 直式手機：右下角讓給影片格 */

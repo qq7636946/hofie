@@ -1,0 +1,214 @@
+/* 由 tools/build3.mjs 合成，請改 src3/acts/各資料夾的 style.css */
+/* 看影片 */
+
+/* 開場的影片格：最下面一列的一扇窗，和「全部商品 → 結尾」的窗戶同一個樣子。進場從底線往上拉開，滑鼠移上去再往上抬一點，點了拉到滿版（index.js）
+   --x --y --w --h（佔哪幾格）寫在 style3.css 的開場那一段 */
+.reel { --lift: 12px; display: block; margin: var(--hair, 1px) 0 0 var(--hair, 1px); width: calc(var(--w) * var(--cw) - var(--hair, 1px)); height: calc(var(--h) * var(--rh) - var(--hair, 1px)); color: var(--paper); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.reel .view { position: absolute; left: 0; right: 0; bottom: 0; height: 0; transition: height 0s .3s; }      /* 離開時整格一起淡掉，看不見了才收起來：邊淡邊縮的話每一格都要重畫，捲動會頓一下 */
+:is(.hero.ready, .hero.flat) ~ .prologue.on .reel .view { height: 100%; transition: height .9s var(--out) 1.5s; } :is(.hero.ready, .hero.flat) ~ .prologue.on .reel.back .view { transition-delay: .35s; }      /* 第一次進網站等大標題到位才拉上來；捲回來時不用等 */
+@media (hover: hover) { :is(.hero.ready, .hero.flat) ~ .prologue.on .reel:hover .view { height: calc(100% + var(--lift)); transition: height .45s var(--out); } }
+.reel .pane { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.reel .pane > * { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(var(--h) * var(--rh) + var(--lift)); object-fit: cover; }
+.reel video { opacity: 0; transition: opacity .5s var(--ease); } .reel video.on { opacity: 1; } .reel video::-webkit-media-controls, .reel video::-webkit-media-controls-start-playback-button { display: none !important; }
+:is(.reel .view, .cinema .rim)::after { content: ""; position: absolute; inset: -4px; --s: linear-gradient(#fff, #fff); background: var(--s) 0 0, var(--s) 100% 0, var(--s) 0 100%, var(--s) 100% 100%; background-size: 7px 7px; background-repeat: no-repeat; pointer-events: none; }
+.reel .view, .cinema .rim { box-shadow: 0 0 0 1px rgba(255, 255, 255, .85); }
+.reel.out .view { box-shadow: none; } .reel.out .view::after { display: none; }      /* 窗戶拉出去之後，格子自己的框和角收起來，不然四個小方塊會露在窗戶旁邊 */
+.cap { position: absolute; inset: 0; overflow: hidden; display: grid; grid-template-columns: auto 1fr; align-content: end; column-gap: 11px; padding: 0 12px 12px; background: linear-gradient(rgba(6, 7, 11, 0) 34%, rgba(6, 7, 11, .62) 72%, rgba(6, 7, 11, .9)); line-height: 1; white-space: nowrap; }
+.cap .go { grid-row: 1 / 3; display: grid; place-items: center; width: 34px; height: 34px; background: var(--glow); color: var(--ink); } .cap .go svg { width: 10px; height: 12px; margin-left: 2px; fill: currentColor; }
+.cap b { align-self: start; font: 400 calc(var(--lab) + 1px)/1.2 var(--mono); letter-spacing: .05em; text-transform: uppercase; } .cap small { align-self: end; font-size: 12px; line-height: 1.3; color: rgba(255, 255, 255, .82); } .cap em { font-style: normal; }
+.reel:focus-visible, .hush:focus-visible { outline: none; } .reel:not(.hush):focus-visible .cap { outline: 2px solid var(--lime); outline-offset: -6px; }
+@media (min-width: 1700px) and (min-height: 860px) and (min-aspect-ratio: 11/10) { .cap { column-gap: 14px; padding: 0 15px 15px; } .cap .go { width: 42px; height: 42px; } .cap .go svg { width: 12px; height: 14px; } .cap small { font-size: 15px; } }
+@media (max-height: 690px) and (min-aspect-ratio: 11/10) { .reel { --lift: 0px; } }      /* 矮視窗：上面就是 ABOUT 的字，不往上抬 */
+@media (max-aspect-ratio: 11/10) { .reel { --lift: 0px; } .cap { padding: 0 9px 9px; background: linear-gradient(rgba(6, 7, 11, 0) 12%, rgba(6, 7, 11, .78) 62%, rgba(6, 7, 11, .9)); } }
+@media (max-width: 699px) and (max-aspect-ratio: 11/10) { .cap { align-items: center; column-gap: 8px; padding: 0 7px 7px; } .cap .go { grid-row: auto; width: 24px; height: 24px; } .cap .go svg { width: 8px; height: 10px; } .cap :is(b, em) { display: none; } .cap small { align-self: center; font-size: 13px; font-weight: 700; color: #fff; } }
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) { .cap { column-gap: 9px; padding: 0 9px 9px; } .cap .go { width: 28px; height: 28px; } .cap em { display: none; } }
+@media (prefers-reduced-motion: reduce) { .live .reel .view { transition: none !important; } }
+
+/* 全螢幕的影片。拉開與縮回時，.screen 用 clip-path 剪成窗戶，.rim 是跟著窗戶走的白框 */
+.cinema { --veil: 0; forced-color-adjust: none; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: var(--paper); }
+.cinema .screen { position: absolute; inset: 0; background: rgb(0 0 0 / var(--veil)); }
+.cinema .screen canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.cinema .rim { position: absolute; pointer-events: none; } .cinema .rim .again { position: absolute; left: 0; bottom: 0; }
+.cinema.moving :is(.deck, .shut) { opacity: 0; pointer-events: none; transition-duration: .12s; }
+.cinema.moving .screen { opacity: .999; }      /* 不是筆誤：Windows 的 Chrome 會把變大的影片改用獨立的顯示通道，切換時整個畫面卡 20 到 50 毫秒。透明度不是 1 就不會切，等拉到滿版、畫面不動了才切 */
+.cinema::backdrop { background: none; }
+.cinema video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cinema .fly { position: absolute; left: 0; top: 0; fill: #fff; transform-origin: 0 0; opacity: 0; pointer-events: none; }
+.flying .wordmark .mark { opacity: 0; }
+.cinema button { display: flex; align-items: center; justify-content: center; min-width: 48px; height: 48px; padding: 0; border: 0; background: none; color: inherit; font: 400 14px/1 var(--han); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cinema button svg { width: 24px; height: 24px; }
+.cinema .shut { position: absolute; right: calc(var(--pad) - 12px); top: calc(8px + env(safe-area-inset-top)); } .cinema .shut svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.cinema .play svg { fill: currentColor; } .cinema .mute { padding: 0 4px; }
+.cinema .deck { position: absolute; left: calc(var(--pad) - 12px); right: calc(var(--pad) - 4px); bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; }
+.cinema .deck { isolation: isolate; } .cinema .deck::before { content: ""; position: absolute; z-index: -1; inset: -48px -50vw -60px; background: linear-gradient(transparent, rgb(0 0 0 / .7) 60%); pointer-events: none; }      /* 殺球那一鏡的白線會跑到按鈕後面 */
+.cinema input { flex: 1; height: 44px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.cinema input::-webkit-slider-runnable-track { height: 1px; background: var(--l2); } .cinema input::-moz-range-track { height: 1px; background: var(--l2); }
+.cinema input::-webkit-slider-thumb { appearance: none; width: 3px; height: 17px; margin-top: -8px; background: #fff; } .cinema input::-moz-range-thumb { width: 3px; height: 17px; border: 0; border-radius: 0; background: #fff; }
+.cinema :is(.deck, .shut) { transition: opacity .3s var(--ease); } .cinema.quiet :is(.deck, .shut) { opacity: 0; pointer-events: none; } .cinema.quiet { cursor: none; }      /* 看不見的時候也不能點，不然手機點到進度條的位置影片會亂跳 */
+.cinema.lost::after { content: "影片載入失敗，請重新整理頁面"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 15px; }
+.again .tri { width: 11px; height: 13px; fill: currentColor; stroke: none; }
+
+/* 一擊合體（第 1 幕）：左下角一格是擊球鈕，右邊那一欄是提示和示意音；標題第二行換字 */
+.strike { display: none; }
+.live .strike { --size: min(calc(var(--cw) * .84), calc(var(--rh) * .62), 132px); display: block; position: absolute; inset: 0 0 var(--gap); z-index: 4; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .2s var(--ease), visibility 0s .2s; }
+.live .strike.on { opacity: 1; visibility: visible; transition: opacity .5s var(--ease) .2s, visibility 0s; }
+.strike button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.strike-act { position: absolute; left: var(--pad); top: calc(var(--bar) + (var(--rows) - 1) * var(--rh)); display: grid; grid-template-columns: var(--cw) auto; height: var(--rh); }
+/* 外圈 16 格。合體之後一格一格熄掉，熄完就自己拆開 */
+.strike .strike-hit { position: relative; margin: var(--hair, 1px) 0 0 var(--hair, 1px); width: calc(var(--cw) - var(--hair, 1px)); height: calc(var(--rh) - var(--hair, 1px)); background: var(--cell); }
+.strike-hit::before { content: ""; position: absolute; inset: 0; background: linear-gradient(150deg, #8fae17, #2b8a5c 55%, #16808a); opacity: 0; transition: opacity .3s var(--ease); }
+.strike-hit svg { position: absolute; left: calc(50% - var(--size) / 2); top: calc(50% - var(--size) / 2); width: var(--size); height: var(--size); overflow: visible; }
+.strike-hit circle { fill: rgba(6, 7, 11, .26); transition: fill .25s var(--ease), r .35s var(--out); }
+.strike-hit line { stroke: #fff; stroke-width: 1.7; opacity: .36; transition: opacity .25s var(--ease), transform .4s var(--out); }
+.strike-hit line.on { opacity: 1; }
+.strike-hit span { position: relative; font-size: calc(var(--small) + 1px); font-weight: 700; line-height: 1; letter-spacing: .02em; }
+@media (hover: hover) { .strike-hit:hover::before { opacity: 1; } .strike-hit:hover line { opacity: .85; transform: scale(1.06); } }
+.strike-hit:active circle { r: 29px; fill: rgba(6, 7, 11, .5); }
+.strike-cue { position: relative; align-self: start; padding: 8px 0 0 12px; font-size: var(--small); line-height: 1.6; color: var(--paper); white-space: nowrap; opacity: 0; transform: translateX(-6px); transition: opacity .2s var(--ease), transform .5s var(--out); }
+.strike-cue.on { opacity: 1; transform: none; transition: opacity .4s var(--ease) .3s, transform .5s var(--out) .3s; }
+.strike-cue::before { content: ""; position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; background: var(--paper); }
+.strike-foot { position: absolute; left: calc(var(--pad) + var(--cw) + 12px); bottom: 16px; display: flex; align-items: center; gap: 18px; font-size: var(--tiny); line-height: 1; white-space: nowrap; color: var(--mist); }
+.strike .strike-snd { display: flex; align-items: center; gap: 8px; height: 44px; margin: -14px -8px; padding: 0 8px; color: var(--text); white-space: nowrap; }
+.strike-snd svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .55; }
+.strike-snd b { font-weight: 700; color: var(--paper); }
+.strike-snd[aria-pressed="true"] svg { opacity: 1; }
+@media (hover: hover) { .strike .strike-snd:hover { color: var(--paper); } }
+.strike-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 標題第二行：兩句疊在同一格 */
+.big > .strike-line { display: inline-grid; } .big > b.strike-line { display: grid; justify-items: end; background: none; } .big > b.strike-line i { background: var(--glow); -webkit-background-clip: text; background-clip: text; }
+.strike-line i { grid-area: 1 / 1; font-style: normal; white-space: nowrap; transition: opacity .35s var(--ease) .12s; }
+.strike-line i + i { opacity: 0; transform: translateY(.2em); transition: opacity .16s var(--ease), transform 0s .16s; }
+.strike-line.gone i:first-child { opacity: 0; transition: opacity .1s linear; }
+.strike-line.one i + i { opacity: 1; transform: none; transition: opacity .1s linear, transform .55s var(--out); }
+/* 名稱收掉時，「點選名稱」那一句跟著收 */
+.strike-tip { transition: opacity .3s var(--ease); }
+.struck .strike-tip { opacity: 0; transition: opacity .12s linear; }
+.struck .tags.on .tag { visibility: hidden; pointer-events: none; transition-delay: .15s; }
+
+.stage[data-strike="aim"] { cursor: pointer; } .stage[data-strike="turn"] { cursor: grab; } .stage[data-strike="turn"]:active { cursor: grabbing; }
+.strike-still { display: none; }
+.live .strike-still { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+
+/* 橫放的手機：中文標題站在鈕的右邊，提示排在它下面，大標兩行都靠左 */
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) { .strike-foot { bottom: 10px; } .strike-cue { padding-top: 34px; } .strike-cue::before { display: none; } .big > b.strike-line { justify-items: start; } }
+@media (max-height: 700px) and (max-width: 699px) and (max-aspect-ratio: 11/10) { .strike-cue { max-width: 6.2em; padding-top: 7px; line-height: 1.4; white-space: normal; word-break: keep-all; } }
+@media (max-aspect-ratio: 11/10) { .strike-foot { left: auto; right: var(--pad); bottom: calc(var(--rh) + 12px); flex-direction: column; align-items: flex-end; gap: 16px; } .strike .strike-snd { margin-right: 0; padding-right: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .live .strike, .live .strike.on, .strike-cue, .strike-cue.on, .strike-line i, .strike-line i + i, .strike-line.gone i:first-child, .strike-line.one i + i, .strike-tip, .struck .strike-tip { transition: opacity .3s linear; }
+  .strike-cue, .strike-line i + i { transform: none; } .strike-hit * { transition: none; }
+  .live .tags, .live .leads { transition: opacity .3s linear .15s; } .live.struck :is(.tags, .leads) { opacity: 0; transition: opacity .15s linear; } .struck .tags.on .tag { transition-delay: .15s !important; }
+}
+
+/* 01 羽片：用手刷開羽枝。只有這一幕用到的四樣東西，字級、間距、線都用網站的變數 */
+.preen-vane, .preen-how, .preen-ring { display: none; }
+.live :is(.preen-vane, .preen-how, .preen-ring) { display: block; position: absolute; pointer-events: none; }
+.live .stage:not(.preen-by) :is(.preen-vane, .preen-how, .preen-ring, .preen-halo) { display: none; }      /* 離得遠就整個拿掉，別的幕排版與描字才會和沒有這一幕時一模一樣 */
+
+/* 滑鼠在羽毛上：圈就是手指，游標收起來 */
+.stage.preen-over { cursor: none; }
+.stage.preen-hold { user-select: none; -webkit-user-select: none; }
+
+/* 鍵盤操作的位置。離開這一幕就藏起來，Tab 鍵不會停到這裡 */
+.live .preen-vane { z-index: 2; left: 0; top: 0; transform-origin: 0 0; outline: 0; visibility: hidden; }
+.live .preen-vane.on { visibility: visible; }
+/* 焦點框：引線圖層裡沿著羽毛輪廓的一圈白線 */
+.leads .preen-halo { stroke-width: 3; stroke-linejoin: round; opacity: 0; transition: opacity .2s var(--ease); }
+.leads .preen-halo.on { opacity: 1; }
+
+/* 手指的位置：示範時自己走一次，之後交給滑鼠 */
+.live .preen-ring { z-index: 5; left: -20px; top: -20px; width: 40px; height: 40px; border: 1.5px solid #fff; border-radius: 50%; opacity: 0; box-shadow: 0 0 0 1.5px rgba(8, 9, 11, .5), inset 0 0 0 1px rgba(8, 9, 11, .3); transition: opacity .22s var(--ease); }
+.preen-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 255, 255, .22); opacity: 0; transition: opacity .18s var(--ease); }
+.live .preen-ring.on { opacity: 1; }
+.preen-ring.down::before { opacity: 1; }
+
+/* 提示：掛在引線那條格線底下，說明和羽毛中間的兩欄。視窗窄的時候說明比較寬，改放右下角 */
+.live .preen-how { z-index: 3; left: calc(var(--pad) + 6 * var(--cw)); top: calc(var(--bar) + var(--rh)); width: min(calc(2 * var(--cw)), 13em); display: grid; gap: 6px; margin: 0; padding: 9px 0 0 12px; font-size: var(--small); line-height: 1.7; color: var(--paper); }
+.preen-how small { order: -1; position: relative; font-size: var(--tiny); line-height: 1.45; color: var(--mist); opacity: 0; transition: opacity .3s var(--ease); }
+.preen-how small::before { content: ""; position: absolute; left: -15px; top: -12px; width: 7px; height: 7px; background: var(--paper); }
+.preen-how.on small { opacity: 1; transition: opacity .6s var(--ease) .3s; }
+.preen-how span { word-break: keep-all; opacity: 0; transform: translateY(6px); transition: opacity .3s var(--ease), transform .5s var(--out); }
+.preen-how span.on { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .7s var(--out); }
+@media (max-width: 1199px) and (min-aspect-ratio: 11/10) { .live .preen-how { left: calc(var(--pad) + 10 * var(--cw)); top: auto; bottom: 14px; } .preen-how small::before { display: none; } }
+
+@media (max-aspect-ratio: 11/10) {
+  /* 提示放在羽毛上方空出來的左上角，「動態示意」在大標那條線的右端 */
+  .live .preen-how { inset: 0; width: auto; display: block; padding: 0; }
+  .preen-how span { position: absolute; left: var(--pad); top: calc(var(--bar) + 14px); max-width: 8em; }
+  .preen-how small { position: absolute; right: var(--pad); top: calc(var(--head, 60%) - 26px); } .preen-how small::before { display: none; }
+}
+/* 橫放的手機：提示在大標和羽毛中間，「動態示意」在說明的右邊 */
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) {
+  .live .preen-how { inset: 0; width: auto; display: block; padding: 0; }
+  .preen-how span { position: absolute; left: calc(var(--pad) + 3.4 * var(--cw)); top: calc(var(--bar) + 14px); max-width: 9em; } .preen-how small { position: absolute; left: calc(var(--pad) + 4.1 * var(--cw)); bottom: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preen-how span { transform: none; transition-property: opacity; }
+  .live .preen-ring { display: none; }
+  .stage.preen-over { cursor: pointer; }
+}
+
+/* 十六羽轉盤：第 11–15 幕。最下面一列多一格「看羽毛」；dialed = 轉盤在畫面上 */
+.dial-see { display: none; }
+.dial-see svg { transition: transform .6s var(--out); }
+.dial-see:hover svg, .dial-lit .dial-see svg { transform: translateY(16px) rotate(45deg); }
+
+.dial-rush .pick { opacity: 0 !important; }      /* 一次跳好幾款：途中經過的名牌不要閃。轉盤還沒張開一半：名牌等位置定了再出現 */
+.dialed .pick { transition: opacity .16s linear; }
+.live:not(.shop) .pick { visibility: hidden; }      /* 減少動態時從產品直接跳回前面的幕，名牌會留在畫面上（接轉盤之前就有的問題） */
+.dial-can { cursor: pointer; }
+.live.shop.dialed .stage.dial-can { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .dial-see svg { transition: none; } .dial-stay .gl.swap { opacity: 1; } }      /* 五款之間：畫面自己淡接，不用整張暗下去再亮起來 */
+
+/* 結尾：壓線，落在你的球場 */
+.land, .land-grid { display: none; }
+.live .land { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; background: #000; opacity: 0; }
+.live .land-grid { display: none; z-index: 3; }      /* 影格蓋住整個畫面，格線要再疊一層上來 */
+/* 窗戶的框：細線和四個角的白色小方塊 */
+.land-rim { display: none; position: absolute; z-index: 3; box-shadow: 0 0 0 1px rgba(255, 255, 255, .85); pointer-events: none; }
+.land-rim::before { content: ""; position: absolute; inset: -3px; --s: linear-gradient(#fff, #fff); background: var(--s) 0 0, var(--s) 100% 0, var(--s) 0 100%, var(--s) 100% 100%; background-size: 7px 7px; background-repeat: no-repeat; }
+/* 聯絡項目：一格一項，資料到了再填進去 */
+.ask { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 24px 0 0; padding: 0; list-style: none; }
+.ask li { display: flex; flex-direction: column; min-height: 116px; padding: 10px 6px 12px 12px; background: rgba(6, 7, 11, .5); box-shadow: 0 0 0 1px var(--l2); }
+.ask b { font: 400 var(--lab)/1.45 var(--mono); letter-spacing: .04em; text-transform: uppercase; } .ask span { margin-top: 4px; font-size: var(--small); line-height: 1.4; font-weight: 700; }
+.ask em { margin-top: auto; font-size: var(--tiny); font-style: normal; line-height: 1.4; white-space: nowrap; color: var(--lime); }
+.live .last { width: calc(6 * var(--cw)); height: calc(var(--rows) * var(--rh)); }
+.live .last .big small { margin: calc(var(--in) - .3em) 0 0 var(--cw); }
+.live .last .ask { position: absolute; left: 0; top: calc(3 * var(--rh)); grid-template-columns: repeat(4, var(--cw)); grid-auto-rows: var(--rh); margin: 0; }
+.live .last .ask li { min-height: 0; margin: var(--hair, 1px) 0 0 var(--hair, 1px); }
+.live .last .ends { position: absolute; left: 0; top: calc(4 * var(--rh)); padding-top: var(--in); }
+.live .last::before { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--pad)); top: calc(-1 * var(--bar)); width: 62vw; height: calc(100% + var(--bar) + var(--gap)); background: linear-gradient(90deg, rgba(6, 7, 11, .84) 24%, rgba(6, 7, 11, 0)); pointer-events: none; }
+/* 寬螢幕：YOUR COURT 畫在球的後面（index.js 的 letter()），網頁裡的那一份只給報讀用；四個「待客戶確認」合成一句 */
+.live.courted .last .big > b { opacity: 0; } .live.courted .last h2 .wipe { display: none; } .live.courted .last::before { display: none; }
+.live.courted .last .big small { position: absolute; left: 0; top: calc(var(--rh) + 14px); margin: 0; line-height: 1.2; white-space: nowrap; }
+html:not(.live) .last .owed { display: none; } .live .last .owed::before { display: none; } .live .last .ask em { display: none; }
+.live .last .owed { position: absolute; left: calc(3 * var(--cw)); top: calc(4 * var(--rh) + var(--in)); line-height: 52px; white-space: nowrap; }
+/* 直式：球落在上面兩列，標題、聯絡、按鈕一列一列往下 */
+@media (max-aspect-ratio: 11/10) {
+  .live .last { top: calc(var(--bar) + (var(--rows) - 4) * var(--rh)); width: calc(var(--cols) * var(--cw)); height: calc(4 * var(--rh)); }
+  .live .last .big small { position: absolute; left: 0; top: calc(2 * var(--rh)); margin: 0; padding-top: 12px; }
+  .live .last .owed { left: 0; top: calc(2 * var(--rh) + 64px + .62 * var(--rh)); line-height: 1.5; }
+  .live .last .ask { top: calc(2 * var(--rh) + 54px); grid-auto-rows: calc(.62 * var(--rh)); grid-template-columns: repeat(4, calc(var(--cols) / 4 * var(--cw))); } .live .last .ask li { padding: 9px 0 9px 8px; } .live .last .ask b { font-size: calc(var(--lab) - 1px); } .live .last .ask em { font-size: 12px; }
+  .live .last .ends { top: auto; bottom: 16px; }
+  .live .last::before { right: calc(-1 * var(--pad)); top: calc(var(--rh) * -.2); width: auto; height: calc(100% + var(--rh) * .2 + var(--gap)); background: linear-gradient(rgba(6, 7, 11, 0), rgba(6, 7, 11, .72) 34%); }
+}
+/* 橫放的手機：標題兩列，第三列左邊是聯絡、右邊是按鈕 */
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) {
+  .live .last { width: calc(var(--cols) * var(--cw)); } .live .last .ask { top: calc(2 * var(--rh)); grid-auto-rows: calc(.6 * var(--rh)); grid-template-columns: repeat(4, max(var(--cw), 62px)); } .live .last .ask li { padding: 8px 0 9px 6px; } .live .last .ask em { font-size: 11px; } .live .last .ask b { font-size: 9px; }
+  .live .last .owed { left: 0; top: auto; bottom: 14px; line-height: 1.4; }
+  .live .last .big small { position: absolute; right: 0; top: calc(2 * var(--rh) + 9px); margin: 0; font-size: 14px; }
+  .live .last .ends { left: auto; right: 0; top: auto; bottom: 14px; padding: 0; }
+}
+
+/* 標題進場的色塊 */
+.live .big > .wipe { position: absolute; z-index: 1; margin: 0; background: var(--cell); transform: scaleX(0); pointer-events: none; }
+.live .big > .wipe.lit { background: linear-gradient(100deg, #7f9b14, #2b8a5c 52%, #16808a); }
+html:not(.live) .wipe { display: none; }
+/* 球筒 → 衣褲：一欄一塊，留出格線 */
+.curtain { display: none; }
+.live .curtain { display: block; position: absolute; z-index: 5; inset: 0; overflow: hidden; pointer-events: none; visibility: hidden; }
+.curtain-cols i { position: absolute; top: 0; background: linear-gradient(#56650f, #2f5c2c 14%, #0f5460 34%, #1b2f7c 58%, #1d1a6c 76%, #0a0a24); box-shadow: inset var(--hair, 1px) 0 rgba(6, 7, 11, .5); will-change: transform; }
+.curtain span { position: absolute; overflow: hidden; white-space: nowrap; }
+.curtain b { display: block; width: max-content; font: 800 calc(var(--big, 100px) / .72)/.72 var(--tall); color: var(--paper); will-change: transform; }
+.curtain p { position: absolute; margin: 0; padding-top: calc(var(--in) - .2em); font: 700 calc(var(--zh) * 1.25)/1.5 var(--han); letter-spacing: .06em; white-space: nowrap; }
